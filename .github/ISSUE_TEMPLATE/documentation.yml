@@ -1,5 +1,5 @@
 name: 📖 Documentation
-description: Report a problem with — or suggest an improvement to — the documentation (README, CONTRIBUTING, Javadoc, comments, etc.).
+description: Report a problem with — or suggest an improvement to — the documentation (README, CONTRIBUTING, docstrings, comments, etc.).
 title: "[Docs]: "
 labels: ["documentation"]
 assignees: []
@@ -32,7 +32,7 @@ body:
           description: The file path or section that has the problem.
           placeholder: |
               e.g. README.md → "Implemented Algorithms" section
-              or   src/main/java/io/github/mthanuj/sorting/BubbleSort.java → class Javadoc
+              or   src/dsa/arrays/maximum_subarray_sum.py → module docstring
       validations:
           required: true
 

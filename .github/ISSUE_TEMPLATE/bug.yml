@@ -15,8 +15,8 @@ body:
       id: algorithm
       attributes:
           label: Which algorithm is affected?
-          description: The class name and the package it lives in (e.g. `io.github.mthanuj.sorting.BubbleSort`).
-          placeholder: io.github.mthanuj.sorting.<Algorithm>
+          description: The module name and the package it lives in (e.g. `dsa.arrays.maximum_subarray_sum`).
+          placeholder: dsa.<topic>.<algorithm>
       validations:
           required: true
 
@@ -47,13 +47,13 @@ body:
       id: reproduce
       attributes:
           label: Steps to reproduce
-          description: Minimal code or input that triggers the bug. Include the exact array (or describe it) and the call to `solve(...)`.
+          description: Minimal code or input that triggers the bug. Include the exact array (or describe it) and the function call.
           placeholder: |
-              ```java
-              int[] arr = { /* … */ };
-              new <Algorithm>().solve(arr);
-              // expected: [ … ]
-              // actual:   [ … ]
+              ```python
+              arr = [ /* … */ ]
+              <algorithm_function>(arr)
+              # expected: [ … ]
+              # actual:   [ … ]
               ```
       validations:
           required: true
@@ -70,7 +70,7 @@ body:
       id: actual
       attributes:
           label: Actual behavior
-          description: What actually happened? Include any error messages or stack traces verbatim.
+          description: What actually happened? Include any error messages or tracebacks verbatim.
       validations:
           required: true
 
@@ -78,11 +78,10 @@ body:
       id: environment
       attributes:
           label: Environment
-          description: Output of `java -version` and `mvn -v`, plus your OS.
+          description: Output of `python --version`, plus your OS.
           placeholder: |
               - OS: Windows 11 / macOS 15 / Ubuntu 24.04
-              - JDK: 26
-              - Maven: 3.9.x
+              - Python: 3.14
       validations:
           required: true
 

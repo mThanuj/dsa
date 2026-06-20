@@ -1,26 +1,57 @@
-# Build output
-/target/
-/build/
-/out/
+# Virtual environment
+.venv/
+venv/
+env/
 
-# IDE — IntelliJ
-.idea/
-*.iml
-*.ipr
-*.iws
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
 
-# IDE — VS Code
+# Pytest cache
+.pytest_cache/
+
+# Ruff cache
+.ruff_cache/
+
+# MyPy cache
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Coverage files
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Pytest benchmark output/cache
+.benchmarks/
+
+# Build/package artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# IDE/editor files
 .vscode/
-.classpath
-.project
-.settings/
+.idea/
+*.swp
+*.swo
 
-# IDE — Eclipse
-bin/
-
-# OS
+# OS files
 .DS_Store
 Thumbs.db
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
 
 # Logs
 *.log

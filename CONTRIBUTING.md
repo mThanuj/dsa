@@ -1,7 +1,7 @@
 # Contributing to DSA
 
 First off, thank you for taking the time to contribute! 🎉
-This project is a personal collection of classic **Data Structures and Algorithms** in Java, and every contribution — whether it's fixing a typo, adding a new algorithm, or improving tests — helps make it a better learning resource for everyone.
+This project is a personal collection of classic **Data Structures and Algorithms** in Python, and every contribution — whether it's fixing a typo, adding a new algorithm, or improving tests — helps make it a better learning resource for everyone.
 
 > Please read this guide in full **before** opening an issue or submitting a pull request. It exists to make the contribution process smooth, predictable, and pleasant for everyone involved.
 
@@ -25,12 +25,11 @@ This project is a personal collection of classic **Data Structures and Algorithm
     - [Workflow](#workflow)
   - [📂 Project Layout](#-project-layout)
   - [📏 Coding Conventions](#-coding-conventions)
-    - [☕ Java Style](#-java-style)
+    - [🐍 Python Style](#-python-style)
     - [📦 Package \& Naming Rules](#-package--naming-rules)
-    - [♻️ Reuse the Shared Utils](#️-reuse-the-shared-utils)
     - [📝 Documentation](#-documentation)
   - [✅ Testing Guidelines](#-testing-guidelines)
-    - [Test Class Template](#test-class-template)
+    - [Test Function Template](#test-function-template)
     - [Running the Tests](#running-the-tests)
   - [💬 Commit Message Conventions](#-commit-message-conventions)
     - [Format](#format)
@@ -81,10 +80,10 @@ If you experience or witness unacceptable behavior, contact the maintainer throu
 
 Great contributions for this repo typically look like:
 
-- 🧮 **A new algorithm** in an **existing** package (e.g., adding a new sort to `io.github.mthanuj.sorting`) with full JUnit tests.
+- 🧮 **A new algorithm** in an **existing** package (e.g., adding a new sort to `dsa.sorting`) with full pytest tests.
 - 🐛 **A bug fix** in an existing implementation or its tests.
 - ⚡ **A performance improvement** with benchmarks that justify the change.
-- 📚 **Improved documentation** (Javadoc, README, complexity notes).
+- 📚 **Improved documentation** (docstrings, README, complexity notes).
 - ✅ **More test cases** (edge cases: empty arrays, single element, duplicates, already sorted, reverse sorted, large inputs).
 
 > 💡 If you'd like to add a **new topic** (e.g., a brand-new `searching/` or `graph/` package), please open an issue first to discuss — the maintainer curates the set of topic packages that exist.
@@ -107,7 +106,7 @@ A great bug report is small, reproducible, and unambiguous. **Before opening an 
 
 1. **Search existing issues** to avoid duplicates.
 2. **Reproduce the bug** against the latest `main` branch.
-3. **Collect the facts**: Java version, Maven version, OS, exact command run, expected vs. actual output, full stack trace.
+3. **Collect the facts**: Python version, OS, exact command run, expected vs. actual output, full traceback.
 
 Open an issue with the following structure:
 
@@ -118,7 +117,7 @@ A clear, one-sentence summary.
 **To Reproduce**
 Steps to reproduce the behavior:
 1. Run command `...`
-2. Call method `...` with input `...`
+2. Call function `...` with input `...`
 3. See error
 
 **Expected behavior**
@@ -129,20 +128,19 @@ What actually happened.
 
 **Environment**
 - OS: Windows 11 / macOS 15 / Ubuntu 24.04
-- JDK: 26
-- Maven: 3.9.x
+- Python: 3.14
 
 **Additional context**
-Stack trace, screenshots, related issues, etc.
+Traceback, screenshots, related issues, etc.
 ```
 
 ### ✨ Suggesting Enhancements
 
 We love proposals for improvements to existing algorithms or tests! When opening an enhancement issue, please include:
 
-- **The package / algorithm it belongs to** (e.g., `io.github.mthanuj.sorting.MySort`).
+- **The package / algorithm it belongs to** (e.g., `dsa.sorting.my_sort`).
 - **The problem it solves** — Why is this useful?
-- **The proposed API** — Sketch of the class/method signature.
+- **The proposed API** — Sketch of the function signature.
 - **Alternatives considered** — Other approaches and why this one is better.
 - **References** — Textbook chapter, Wikipedia link, or paper.
 
@@ -159,7 +157,7 @@ A great first contribution is adding **test cases** to an existing algorithm —
 
 ### 📖 Improving Documentation
 
-Typos, broken links, unclear explanations, and missing Javadoc are all valid pull requests. Documentation PRs are often the fastest to review and merge.
+Typos, broken links, unclear explanations, and missing docstrings are all valid pull requests. Documentation PRs are often the fastest to review and merge.
 
 ---
 
@@ -167,10 +165,10 @@ Typos, broken links, unclear explanations, and missing Javadoc are all valid pul
 
 ### Prerequisites
 
-- **JDK 26** or newer — `java -version`
-- **Maven 3.6+** — `mvn -v`
+- **Python 3.14** or newer — `python --version`
 - **Git** — `git --version`
-- An IDE — IntelliJ IDEA, Eclipse, or VS Code with the *Extension Pack for Java*.
+- **pip** (comes with Python)
+- An IDE — VS Code, PyCharm, or any editor with Python support.
 
 ### Fork & Clone
 
@@ -182,11 +180,15 @@ cd dsa
 # 2. Add the upstream remote
 git remote add upstream https://github.com/mThanuj/dsa.git
 
-# 3. Verify Maven can compile the project
-mvn clean compile
+# 3. (Recommended) Create and activate a virtual environment
+python -m venv .venv
+source .venv/bin/activate   # On Windows: .venv\Scripts\activate
 
-# 4. Run the existing test suite to make sure everything passes
-mvn test
+# 4. Install development dependencies
+pip install -r requirements-dev.txt
+
+# 5. Run the existing test suite to make sure everything passes
+pytest
 ```
 
 ### Workflow
@@ -200,7 +202,9 @@ git pull upstream main
 git checkout -b feature/your-algorithm-name
 
 # Make your changes, then run the checks locally
-mvn clean test
+pytest
+ruff check src/
+mypy src/
 
 # Push and open a PR
 git push origin feature/your-algorithm-name
@@ -212,146 +216,127 @@ git push origin feature/your-algorithm-name
 
 ```
 src/
-├── main/java/io/github/mthanuj/
-│   ├── Utils.java              # Shared static helpers (swap, reverse, …)
-│   └── <topic>/               # One package per existing topic
-│       └── <Algorithm>.java   # One public class per algorithm
-└── test/java/io/github/mthanuj/
-    └── <topic>/               # Mirror of the main package structure
-        └── <Algorithm>Test.java
+└── dsa/
+    ├── __init__.py
+    └── <topic>/               # One package per existing topic
+        ├── __init__.py
+        └── <algorithm>.py     # One module per algorithm
+tests/
+└── <topic>/                   # Mirror of the source package structure
+    ├── __init__.py
+    └── test_<algorithm>.py    # Tests for the corresponding algorithm
 ```
 
-- The `io.github.mthanuj` group is the **top-level namespace**.
-- Each **topic** (sorting, searching, graph, …) has its own sub-package. The maintainer decides which topic packages exist.
-- Each **algorithm** lives in its own file and class.
-- Each algorithm must have a **matching `<Algorithm>Test`** in the parallel test package.
+- The `dsa` package is the **top-level namespace**.
+- Each **topic** (arrays, sorting, searching, graph, …) has its own sub-package. The maintainer decides which topic packages exist.
+- Each **algorithm** lives in its own file and module.
+- Each algorithm must have a **matching `test_<algorithm>.py`** in the parallel test package.
 
 ---
 
 ## 📏 Coding Conventions
 
-### ☕ Java Style
+### 🐍 Python Style
 
-- **Java version:** Source/target is **26** (set in `pom.xml`). Use modern language features where they improve clarity.
+- **Python version:** Target **3.14+** (set in `pyproject.toml`). Use modern language features where they improve clarity.
 - **Indentation:** **4 spaces** — no tabs.
-- **Line length:** Aim for **≤ 120 characters**; hard cap at 140.
-- **Braces:** K&R style — opening brace on the **same line**.
+- **Line length:** Aim for **≤ 100 characters** (enforced by Ruff).
 - **Naming:**
-  - `PascalCase` for classes and interfaces
-  - `camelCase` for methods, fields, and local variables
+  - `snake_case` for functions, methods, and variables
+  - `PascalCase` for classes
   - `UPPER_SNAKE_CASE` for constants
-  - `lower.snake.case` for package names
-- **`final` by default:** Mark local variables, parameters, and fields `final` whenever they are not reassigned.
-- **No wildcard imports.** Use explicit imports, alphabetized.
-- **No unused code.** Don't leave commented-out blocks or `@SuppressWarnings` without justification.
-- **Prefer immutability** for value-like types and return types where practical.
+- **Type hints:** Use type annotations for all function signatures (enforced by mypy).
+- **No wildcard imports.** Use explicit imports.
+- **No unused code.** Don't leave commented-out blocks without justification.
+- **Prefer immutability** where practical.
 
 ### 📦 Package & Naming Rules
 
-- One **public class per file**, named exactly after the algorithm.
-- The main entry point must be a method named **`solve(...)`** (e.g., `public int[] solve(int[] arr)`). This keeps the API uniform across all algorithms.
-- **Add your new `.java` files into one of the packages that already exists** in `src/main/java/io/github/mthanuj/<topic>/` and its mirror under `src/test/java/io/github/mthanuj/<topic>/`.
+- One **module per algorithm**, named after the algorithm in `snake_case`.
+- The main entry point must be a function named descriptively (e.g., `maximum_subarray_sum`, `sort_0_1_2`).
+- **Add your new `.py` files into one of the packages that already exists** in `src/dsa/<topic>/` and its mirror under `tests/<topic>/`.
 - **Do not create new topic packages** (e.g., don't introduce a `searching/` or `graph/` folder) — the maintainer curates which topic packages exist. If you think a new topic package is warranted, open an issue first.
-- Use **meaningful, descriptive names** — avoid abbreviations like `arr` only when a more specific name is possible (e.g., `numbers`, `input`).
-
-### ♻️ Reuse the Shared Utils
-
-Before inlining low-level operations, check [`io.github.mthanuj.Utils`](src/main/java/io/github/mthanuj/Utils.java). It currently provides:
-
-- `Utils.swap(int[] arr, int i, int j)`
-- `Utils.reverse(int[] arr)`
-- `Utils.reverse(int[] arr, int start, int end)`
-
-If you need a helper that **two or more** algorithms would benefit from, **add it to `Utils`** instead of duplicating it. New helpers must:
-
-- Be `public static`.
-- Be **pure** (no side effects beyond the documented behavior).
-- Have clear Javadoc describing preconditions (e.g., valid indices).
+- Use **meaningful, descriptive names** — avoid abbreviations where a more specific name is possible.
 
 ### 📝 Documentation
 
-- Add a **class-level Javadoc** explaining what the algorithm does, its **time and space complexity** (best / average / worst), and whether it is **stable** / **in-place** when relevant.
-- Add Javadoc to any **non-obvious public method** or helper.
+- Add a **module-level docstring** explaining what the algorithm does, its **time and space complexity** (best / average / worst), and whether it is **stable** / **in-place** when relevant.
+- Add docstrings to any **non-obvious helper function**.
 - Keep the description accurate — if the complexity changes, update the docs in the same PR.
 
 Example:
 
-```java
-/**
- * Sorts an array of integers in ascending order using the <Algorithm Name> algorithm.
- *
- * <p><Brief description of how the algorithm works, in plain English.>
- *
- * <p><b>Time complexity:</b> O(?) best / O(?) average / O(?) worst.<br>
- * <b>Space complexity:</b> O(?) — in place or extra.<br>
- * <b>Stable:</b> yes / no.
- *
- * @param arr the array to sort; may be {@code null} or empty (no-op in both cases)
- * @return the same array, sorted in ascending order
- */
-public int[] solve(int[] arr) { ... }
+```python
+"""
+Sorts an array of integers in ascending order using the <Algorithm Name> algorithm.
+
+<Brief description of how the algorithm works, in plain English.>
+
+Time complexity: O(?) best / O(?) average / O(?) worst.
+Space complexity: O(?) — in place or extra.
+Stable: yes / no.
+
+Args:
+    arr: the list to sort; may be empty (no-op in that case).
+
+Returns:
+    the same list, sorted in ascending order.
+"""
+def my_sort(arr: list[int]) -> list[int]:
+    ...
 ```
 
 ---
 
 ## ✅ Testing Guidelines
 
-Tests are **not optional** in this project. Every algorithm must ship with JUnit 4 tests covering:
+Tests are **not optional** in this project. Every algorithm must ship with pytest tests covering:
 
 | Case | Why it matters |
 | --- | --- |
 | **Typical** (random, mixed-order input) | The happy path. |
 | **Already sorted** | Verifies best-case behavior and stability. |
 | **Reverse sorted** | Classic worst-case for many algorithms. |
-| **All duplicates** | Stresses the `≤` / `<` comparison logic and stability. |
+| **All duplicates** | Stresses the comparison logic and stability. |
 | **Single element** | Boundary case — the loop should be a no-op. |
-| **Empty array** | Boundary case — must not throw. |
+| **Empty input** | Boundary case — must not throw. |
 | **Two elements** | Smallest non-trivial case. |
 | **Large input** (e.g., 10 000 elements) | Sanity-checks scalability. |
 
-### Test Class Template
+### Test Function Template
 
-```java
-package io.github.mthanuj.<topic>;
+```python
+"""Tests for <algorithm>."""
 
-import static org.junit.Assert.assertArrayEquals;
+from dsa.<topic>.<algorithm> import <algorithm_function>
 
-import org.junit.Test;
 
-public class <Algorithm>Test {
+class Test<Algorithm>:
+    """Test suite for <algorithm>."""
 
-    private final <Algorithm> algorithm = new <Algorithm>();
+    def test_typical_input(self) -> None:
+        """Test with random, mixed-order input."""
+        arr = [ /* some input */ ]
+        expected = [ /* expected output */ ]
+        actual = <algorithm_function>(arr)
+        assert actual == expected
 
-    @Test
-    public void sortsTypicalInput() {
-        int[] arr = { /* some input */ };
+    def test_reverse_sorted_input(self) -> None:
+        """Test with reverse-sorted input."""
+        arr = [ /* descending input */ ]
+        expected = [ /* ascending output */ ]
+        actual = <algorithm_function>(arr)
+        assert actual == expected
 
-        int[] expected = { /* sorted output */ };
-        int[] actual = algorithm.solve(arr);
-
-        assertArrayEquals(expected, actual);
-    }
-
-    @Test
-    public void sortsReverseSortedInput() {
-        int[] arr = { /* descending input */ };
-
-        int[] expected = { /* ascending output */ };
-        int[] actual = algorithm.solve(arr);
-
-        assertArrayEquals(expected, actual);
-    }
-
-    // Add more @Test methods for edge cases …
-}
+    # Add more test methods for edge cases …
 ```
 
 ### Running the Tests
 
 ```bash
-mvn test                              # Run all tests
-mvn test -Dtest=<Algorithm>Test       # Run a single test class
-mvn test -Dtest=<Algorithm>Test#methodName   # Run a single test method
+pytest                              # Run all tests
+pytest tests/<topic>/test_<algorithm>.py  # Run a single test file
+pytest -k test_name                 # Run a specific test function
 ```
 
 > ⚠️ **All tests must pass** before you open a pull request. CI will re-run them; local green saves everyone time.
@@ -378,7 +363,7 @@ This project loosely follows [**Conventional Commits**](https://www.conventional
 | --- | --- |
 | `feat` | A new algorithm or user-visible feature |
 | `fix` | A bug fix |
-| `docs` | Documentation only changes (README, Javadoc, …) |
+| `docs` | Documentation only changes (README, docstrings, …) |
 | `test` | Adding or correcting tests |
 | `refactor` | A code change that neither fixes a bug nor adds a feature |
 | `perf` | A performance improvement |
@@ -387,7 +372,7 @@ This project loosely follows [**Conventional Commits**](https://www.conventional
 ### Examples
 
 ```
-feat(sorting): add <Algorithm Name> with <partition/strategy description>
+feat(arrays): add <Algorithm> with <strategy description>
 
 Implements the <Algorithm Name> algorithm with the <strategy> approach
 to improve performance on <scenario>.
@@ -398,11 +383,7 @@ to improve performance on <scenario>.
 ```
 
 ```
-fix(sorting): <Algorithm> no longer mutates input when already sorted
-
-Previously, the inner loop's `<=` check would cause an unnecessary
-self-swap on equal elements. Replaced with `<` to preserve the
-in-place guarantee.
+fix(arrays): <algorithm> no longer mutates input when already sorted
 ```
 
 ```
@@ -431,7 +412,9 @@ docs: add new <Algorithm> to README
 3. **Run the full check locally** before pushing:
 
    ```bash
-   mvn clean test
+   pytest
+   ruff check src/
+   mypy src/
    ```
 
 4. **Update documentation** if you changed public APIs, added a new algorithm, or changed complexity characteristics. At minimum, update the relevant section of the `README.md`.

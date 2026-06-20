@@ -6,7 +6,7 @@
 
 <!-- One or two sentences describing what this PR does and why. -->
 
-> e.g. "Add Insertion Sort to `io.github.mthanuj.sorting` with full JUnit 4 test coverage."
+> e.g. "Add maximum_subarray_sum to `dsa.arrays` with full pytest test coverage."
 
 ## 🔗 Related Issue
 
@@ -38,9 +38,9 @@
 
 <!-- Confirm your changes go into a package that already exists in the repo. Do NOT create new topic packages. -->
 
-- Files added/modified under: `src/main/java/io/github/mthanuj/<topic>/` and `src/test/java/io/github/mthanuj/<topic>/`
-- Topic package: `<topic>` (must already exist — e.g. `sorting`)
-- New class(es) introduced (if any): `<Algorithm>`, `<Algorithm>Test>`
+- Files added/modified under: `src/dsa/<topic>/` and `tests/<topic>/`
+- Topic package: `<topic>` (must already exist — e.g. `arrays`)
+- New module(s) introduced (if any): `<algorithm>.py`, `test_<algorithm>.py`
 
 > ⚠️ If you think a brand-new topic package is warranted, **open a separate issue first** and don't create it in this PR.
 
@@ -56,8 +56,10 @@
 
 <!-- Describe how you verified the change works. Include the commands you ran. -->
 
-- [ ] `mvn clean test` passes locally
-- [ ] Added/updated JUnit 4 tests covering:
+- [ ] `pytest` passes locally
+- [ ] `ruff check src/` passes
+- [ ] `mypy src/` passes
+- [ ] Added/updated pytest tests covering:
   - [ ] Typical (random, mixed-order) input
   - [ ] Already-sorted input
   - [ ] Reverse-sorted input
@@ -70,7 +72,7 @@
 
 ```text
 # Example
-$ mvn test
+$ pytest
 Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
 ```
 
@@ -95,8 +97,8 @@ Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
 ## 📝 Checklist
 
 - [ ] My code follows the project's [coding conventions](../blob/main/CONTRIBUTING.md#-coding-conventions).
-- [ ] I have added Javadoc to any non-obvious public method or helper.
+- [ ] I have added docstrings to any non-obvious helper function.
 - [ ] I have updated the [README](../blob/main/README.md) if the change is user-visible (e.g. new algorithm).
 - [ ] My commit messages follow the [Conventional Commits](../blob/main/CONTRIBUTING.md#-commit-message-conventions) format.
-- [ ] I have run `mvn clean test` and all tests pass.
+- [ ] I have run `pytest` and all tests pass.
 - [ ] I have read and agree to the [license terms](../blob/main/CONTRIBUTING.md#-license) (contributions are MIT-licensed).

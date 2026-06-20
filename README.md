@@ -1,13 +1,12 @@
-# DSA — Data Structures and Algorithms in Java
+# DSA — Data Structures and Algorithms in Python
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Java](https://img.shields.io/badge/Java-26-orange.svg)](https://www.java.com)
-[![Maven](https://img.shields.io/badge/Maven-3.6%2B-blue.svg)](https://maven.apache.org/)
-[![JUnit Jupiter](https://img.shields.io/badge/JUnit%20Jupiter-6.1.0-green.svg)](https://junit.org/junit5/)
+[![Python](https://img.shields.io/badge/Python-3.14%2B-blue.svg)](https://www.python.org)
+[![pytest](https://img.shields.io/badge/pytest-8.x-green.svg)](https://docs.pytest.org/)
 [![CI](https://github.com/mThanuj/dsa/actions/workflows/ci.yml/badge.svg)](https://github.com/mThanuj/dsa/actions/workflows/ci.yml)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-v2.1-ff69b4.svg)](CODE_OF_CONDUCT.md)
 
-A personal collection of classic **Data Structures and Algorithms** implemented in **Java**, organized as a Maven project. Each algorithm is written from scratch (no third-party libraries) and paired with **JUnit** tests to verify correctness.
+A personal collection of classic **Data Structures and Algorithms** implemented in **Python**, organized as a Python package. Each algorithm is written from scratch (no third-party libraries) and paired with **pytest** tests to verify correctness.
 
 > 🎯 The goal of this repository is to build a clean, well-tested, and easy-to-read reference library of fundamental algorithms, one topic at a time.
 
@@ -17,7 +16,7 @@ A personal collection of classic **Data Structures and Algorithms** implemented 
 
 ## 📑 Table of Contents
 
-- [DSA — Data Structures and Algorithms in Java](#dsa--data-structures-and-algorithms-in-java)
+- [DSA — Data Structures and Algorithms in Python](#dsa--data-structures-and-algorithms-in-python)
   - [📑 Table of Contents](#-table-of-contents)
   - [🔍 Overview](#-overview)
   - [✨ Features](#-features)
@@ -25,17 +24,14 @@ A personal collection of classic **Data Structures and Algorithms** implemented 
   - [✅ Prerequisites](#-prerequisites)
   - [🚀 Getting Started](#-getting-started)
     - [1. Clone the repository](#1-clone-the-repository)
-    - [2. Verify the build](#2-verify-the-build)
-  - [🛠 Building \& Testing](#-building--testing)
-    - [Compile the project](#compile-the-project)
+    - [2. Verify the setup](#2-verify-the-setup)
+  - [🛠 Running Tests & Linting](#-running-tests--linting)
     - [Run all unit tests](#run-all-unit-tests)
-    - [Package as a JAR](#package-as-a-jar)
-    - [Clean build artifacts](#clean-build-artifacts)
-  - [🧰 Shared Utilities](#-shared-utilities)
+    - [Run a specific test file](#run-a-specific-test-file)
+    - [Run linters (ruff & mypy)](#run-linters-ruff--mypy)
+    - [Run benchmarks](#run-benchmarks)
   - [📚 Implemented Algorithms](#-implemented-algorithms)
-    - [🔢 Sorting](#-sorting)
     - [📦 Arrays](#-arrays)
-    - [🔍 Searching](#-searching)
   - [🤝 Contributing](#-contributing)
   - [📄 License](#-license)
   - [🌟 Acknowledgements](#-acknowledgements)
@@ -44,25 +40,24 @@ A personal collection of classic **Data Structures and Algorithms** implemented 
 
 ## 🔍 Overview
 
-This repository contains implementations of common algorithms, starting with **sorting algorithms**. Every implementation:
+This repository contains implementations of common algorithms, starting with **array algorithms**. Every implementation:
 
-- Lives in its own class under a topic-specific package (e.g., `io.github.mthanuj.sorting`).
-- Follows a simple, consistent API (`solve(...)` for the main operation).
-- Reuses a small set of **shared utilities** (e.g., array `swap` / `reverse`) from `io.github.mthanuj.Utils`.
-- Ships with unit tests using **JUnit Jupiter (JUnit 5+)**.
+- Lives in its own module under a topic-specific package (e.g., `dsa.arrays`).
+- Follows a simple, consistent API (a function or method for the main operation).
+- Reuses shared helpers where appropriate.
+- Ships with unit tests using **pytest**.
 
-The project is intentionally lightweight — just **Java + Maven** — so you can clone, build, and run the tests in seconds.
+The project is intentionally lightweight — just **Python + pytest** — so you can clone, install dependencies, and run the tests in seconds.
 
 ---
 
 ## ✨ Features
 
-- ✅ **Pure Java** implementations (no external algorithm libraries).
-- ✅ **Maven** build system for easy compilation and dependency management.
-- ✅ **JUnit Jupiter (JUnit 5+)** unit tests for every algorithm.
-- ✅ **Topic-based packaging** (e.g., `sorting`, `searching`, `graph`, …) for scalability.
-- ✅ **Shared utilities** (`Utils.swap`, `Utils.reverse`, …) to keep implementations DRY.
-- ✅ **Java 26** — uses the latest language features.
+- ✅ **Pure Python** implementations (no external algorithm libraries).
+- ✅ **pytest** unit tests for every algorithm with comprehensive edge-case coverage.
+- ✅ **Topic-based packaging** (e.g., `arrays`, `searching`, `sorting`, …) for scalability.
+- ✅ **Ruff** for fast linting and **mypy** for static type checking.
+- ✅ **Python 3.14+** — uses the latest language features.
 - ✅ **Clean & readable** code, ideal for learning and interview prep.
 
 ---
@@ -71,32 +66,33 @@ The project is intentionally lightweight — just **Java + Maven** — so you ca
 
 ```
 dsa/
-├── pom.xml
+├── pyproject.toml
 ├── .gitignore
 ├── LICENSE
 ├── README.md
 ├── CONTRIBUTING.md
+├── conftest.py
+├── requirements-dev.txt
+├── create-probem.py
 └── src/
-    ├── main/
-    │   └── java/
-    │       └── io/github/mthanuj/
-    │           ├── Utils.java
-    │           └── <topic>/          # One package per existing topic
-    │               └── <Algorithm>.java
-    └── test/
-        └── java/
-            └── io/github/mthanuj/
-                └── <topic>/          # Mirror of the main package structure
-                    └── <Algorithm>Test.java
+    └── dsa/
+        ├── __init__.py
+        └── <topic>/              # One package per existing topic
+            ├── __init__.py
+            └── <algorithm>.py     # One module per algorithm
+└── tests/
+    └── <topic>/                  # Mirror of the source package structure
+        ├── __init__.py
+        └── test_<algorithm>.py    # Tests for the corresponding algorithm
 ```
 
 | Path | Purpose |
 | --- | --- |
-| `pom.xml` | Maven project descriptor (dependencies, plugins, Java version). |
-| `src/main/java/io/github/mthanuj/Utils.java` | Shared static utilities (`swap`, `reverse`, …) used by the algorithms. |
-| `src/main/java/io/github/mthanuj/<topic>/` | Production source code (algorithm implementations), grouped by topic. |
-| `src/test/java/io/github/mthanuj/<topic>/` | Unit tests for the corresponding implementations. |
-| `/target/` | Build output (gitignored). |
+| `pyproject.toml` | Project configuration (dependencies, tool settings, Python version). |
+| `conftest.py` | Pytest configuration and shared fixtures. |
+| `requirements-dev.txt` | Development dependencies (pytest, pytest-benchmark, ruff, mypy). |
+| `src/dsa/<topic>/` | Production source code (algorithm implementations), grouped by topic. |
+| `tests/<topic>/` | Unit tests for the corresponding implementations. |
 
 ---
 
@@ -104,10 +100,8 @@ dsa/
 
 Make sure you have the following installed:
 
-- **Java Development Kit (JDK) 26** or newer
-  - Check with: `java -version`
-- **Apache Maven 3.6+**
-  - Check with: `mvn -v`
+- **Python 3.14** or newer
+  - Check with: `python --version`
 - **Git** (to clone the repository)
 
 ---
@@ -121,119 +115,80 @@ git clone https://github.com/mThanuj/dsa.git
 cd dsa
 ```
 
-### 2. Verify the build
+### 2. Verify the setup
 
 ```bash
-mvn clean compile
+# (Optional but recommended) Create a virtual environment
+python -m venv .venv
+source .venv/bin/activate   # On Windows: .venv\Scripts\activate
+
+# Install development dependencies
+pip install -r requirements-dev.txt
+
+# Run the test suite
+pytest
 ```
 
-If everything compiles, you're ready to go! 🎉
+If all tests pass, you're ready to go! 🎉
 
 ---
 
-## 🛠 Building & Testing
-
-### Compile the project
-
-```bash
-mvn compile
-```
+## 🛠 Running Tests & Linting
 
 ### Run all unit tests
 
 ```bash
-mvn test
+pytest
 ```
 
-### Package as a JAR
+### Run a specific test file
 
 ```bash
-mvn package
+pytest tests/arrays/test_sort_an_array_of_0_1_2.py
 ```
 
-The resulting JAR will be placed in the `target/` directory.
-
-### Clean build artifacts
+### Run linters (ruff & mypy)
 
 ```bash
-mvn clean
+ruff check src/
+mypy src/
 ```
 
----
+### Run benchmarks
 
-## 🧰 Shared Utilities
-
-The class [`Utils`](src/main/java/io/github/mthanuj/Utils.java) provides small, **static**, dependency-free helpers reused across algorithms:
-
-| Method | Description |
-| --- | --- |
-| `Utils.swap(int[] arr, int i, int j)` | Swaps the elements at indices `i` and `j` in `arr`. |
-| `Utils.reverse(int[] arr)` | Reverses the entire array in place. |
-| `Utils.reverse(int[] arr, int start, int end)` | Reverses the sub-array from `start` (inclusive) to `end` (exclusive) in place. |
-
-> 🔒 The constructor is private — `Utils` is **not** meant to be instantiated.
-
-Example:
-
-```java
-int[] arr = { 1, 2, 3 };
-Utils.swap(arr, 0, 2);   // arr -> { 3, 2, 1 }
-Utils.reverse(arr);      // arr -> { 1, 2, 3 }
+```bash
+pytest --benchmark-only
 ```
 
 ---
 
 ## 📚 Implemented Algorithms
 
-Every algorithm lives in its own class under a topic-specific package (e.g., `io.github.mthanuj.sorting`) and follows the same uniform API: instantiate the class, call `solve(...)`, and the input is processed in place (and also returned for convenience).
+Every algorithm lives in its own module under a topic-specific package (e.g., `dsa.arrays`) and follows a uniform API: call the function (or method) with the input.
 
-```java
-import io.github.mthanuj.sorting.<Algorithm>;
+```python
+from dsa.arrays.maximum_subarray_sum import maximum_subarray_sum
 
-int[] arr = { /* some input */ };
-<Algorithm> algorithm = new <Algorithm>();
-int[] sorted = algorithm.solve(arr);
+arr = [ -2, 1, -3, 4, -1, 2, 1, -5, 4 ]
+result = maximum_subarray_sum(arr)
 ```
 
 The tables below are the **source of truth** for what's implemented. New topics and entries are added here as they're solved — keep the columns consistent: a **name → file link**, a short **description**, **pointers** on how the algorithm is meant to be reasoned about (key invariant, core idea, common pitfalls), a **time complexity**, and a **space complexity**.
 
 > 💡 **Adding a new entry?** Append a new row to the relevant topic's table, or create a new `### <Topic>` section with the same five columns. Keep the package link right under the topic heading.
 
-### 🔢 Sorting
-
-> 📖 Package: [`io.github.mthanuj.sorting`](src/main/java/io/github/mthanuj/sorting/)
-
-| Name | Description | Pointers | Time | Space |
-| --- | --- | --- | --- | --- |
-| [BubbleSort](src/main/java/io/github/mthanuj/sorting/BubbleSort.java) | Repeatedly walks the array and swaps adjacent elements that are out of order, "bubbling" the largest unsorted element to the end on each pass. | Outer loop = pass index (grows the sorted suffix); inner loop = pairwise comparisons up to `arr.length - i - 1`; swap with `Utils.swap`. | `O(n²)` | `O(1)` |
-| [SelectionSort](src/main/java/io/github/mthanuj/sorting/SelectionSort.java) | Finds the minimum element in the unsorted prefix and swaps it into the next sorted position at the front. | Outer loop = boundary of the sorted prefix; inner loop scans for the index of the smallest remaining element; one `Utils.swap` per pass. | `O(n²)` | `O(1)` |
-| [InsertionSort](src/main/java/io/github/mthanuj/sorting/InsertionSort.java) | Builds the sorted array one element at a time, taking the next unsorted element and shifting larger sorted elements right to make room for it. | Outer loop = the element being inserted (starting at `i = 1`); inner `while` shifts sorted elements greater than the held `value` one slot to the right; drop the value into the gap at `arr[j + 1]`. | `O(n)` best, `O(n²)` worst | `O(1)` |
-| [MergeSort](src/main/java/io/github/mthanuj/sorting/MergeSort.java) | A divide-and-conquer sort that recursively splits the array in half, sorts each half, then merges the two sorted halves back together. | Recursion base = `low >= high` (single element is sorted); split range `[low..high]` at `mid = (low + high) / 2`, sort `[low..mid]` and `[mid+1..high]`, then `merge`; merge uses a temporary buffer to walk two pointers and copies results back into the original range. | `O(n log n)` | `O(n)` |
-| [QuickSort](src/main/java/io/github/mthanuj/sorting/QuickSort.java) | A divide-and-conquer sort that partitions the array around a pivot, placing smaller elements to its left and larger ones to its right, then recursively sorts each partition in place. | Recursion base = `low < high`; pick `pivot = arr[high]` (Lomuto scheme), then `partition` walks `j` over `[low..high-1]` maintaining that `[low..i-1] <= pivot` and `[i..j-1] > pivot`; final `Utils.swap(arr, i, high)` parks the pivot at index `i` and recurse on `[low..p-1]` and `[p+1..high]`. | `O(n log n)` avg, `O(n²)` worst | `O(log n)` |
-| [CountSort](src/main/java/io/github/mthanuj/sorting/CountSort.java) | A non-comparison sort that counts how many times each value appears within a `[min..max]` range, then walks the counts in order to overwrite the original array with the sorted values. | First two passes scan `arr` to find `max` and `min`; allocate a `counts` array sized to the range between them; third pass increments `counts[i + min]` for each element (shifts indices so negative values fit); final nested loop iterates `i` over counts and writes `i - min` into `arr[k++]` exactly `counts[i]` times — supports negative integers as long as the value range stays bounded. | `O(n + k)` | `O(k)` |
-
 ### 📦 Arrays
 
-> 📖 Package: [`io.github.mthanuj.arrays`](src/main/java/io/github/mthanuj/arrays/)
+> 📖 Package: [`dsa.arrays`](src/dsa/arrays/)
 
 | Name | Description | Pointers | Time | Space |
 | --- | --- | --- | --- | --- |
-| [LargestElement](src/main/java/io/github/mthanuj/arrays/LargestElement.java) | Scans the array once to find and return the largest element, assuming the input is non-empty. | Seed `max` with `arr[0]`; single pass: for each `i` in `arr`, update `max = i` whenever `i > max`; return `max`. Single linear scan, O(n) time, O(1) extra space — does not mutate the input. | `O(n)` | `O(1)` |
-| [SecondLargestElement](src/main/java/io/github/mthanuj/arrays/SecondLargestElement.java) | Scans the array once while tracking the top two values, returning the second-largest element. | Seed `max1 = arr[0]`, `max2 = arr[1]`; single pass: if `i > max1` then `max2 = max1` and `max1 = i`; else if `i > max2` then `max2 = i`; return `max2`. Maintains the invariant that `max1 >= max2` after every step — still O(n) time, O(1) extra space, and does not mutate the input. | `O(n)` | `O(1)` |
-| [CheckArrayIsSortedII](src/main/java/io/github/mthanuj/arrays/CheckArrayIsSortedII.java) | Walks the array once, returning `true` if it is sorted in strictly ascending (increasing) order, and `false` otherwise. | Loop `i` over `[0..arr.length - 2]`; if any `arr[i] >= arr[i + 1]` return `false` immediately; otherwise return `true` after the loop. The `>=` check enforces a strictly increasing order (not non-decreasing) — O(n) time, O(1) extra space, and does not mutate the input. | `O(n)` | `O(1)` |
-| [RemoveDuplicatesFromArray](src/main/java/io/github/mthanuj/arrays/RemoveDuplicatesFromArray.java) | Removes duplicates from a **sorted** (non-decreasing) integer array in place, returning a `Result { arr, k }` where the first `k` slots hold the unique elements in their original relative order. | Two-pointer scan: `left` marks the index of the last unique element, `right` walks the rest of the array; whenever `arr[right] != arr[left]`, advance `left` and copy `arr[right]` into `arr[left]`; return `left + 1` as `k`. The input must already be sorted — duplicates are detected by strict inequality, so this is for non-decreasing arrays only — O(n) time, O(1) extra space, and mutates the input by overwriting duplicates (values past index `k - 1` are considered garbage). | `O(n)` | `O(1)` |
-| [LeftRotateArrayByOne](src/main/java/io/github/mthanuj/arrays/LeftRotateArrayByOne.java) | Rotates the array to the left by one position in place using the three-reversal trick, returning the same (now rotated) array. | Three sequential `Utils.reverse(arr, start, end)` calls on `[start, end)` (end-exclusive) sub-arrays: first reverse the leading element, then the trailing suffix, then the whole array — the net effect shifts every element one slot to the left and wraps the original first element to the back. Reuses `Utils.reverse` from the shared utilities, O(n) time, O(1) extra space, and mutates the input. | `O(n)` | `O(1)` |
-| [LeftRotateArrayByK](src/main/java/io/github/mthanuj/arrays/LeftRotateArrayByK.java) | Rotates the array to the left by `k` positions in place using the three-reversal trick, returning the same (now rotated) array. | Generalized three-reversal: `Utils.reverse(arr, 0, k - 1)` flips the first `k` elements, `Utils.reverse(arr, k, arr.length - 1)` flips the trailing `n - k` elements, then `Utils.reverse(arr, 0, arr.length - 1)` flips the whole array — the net effect wraps the first `k` elements to the back. Caller is expected to pass a normalized `k` in `[1..n]`; reuses `Utils.reverse`, O(n) time, O(1) extra space, and mutates the input. | `O(n)` | `O(1)` |
-| [MoveAllZerosToEndOfArray](src/main/java/io/github/mthanuj/arrays/MoveAllZerosToEndOfArray.java) | Moves all zeros in the array to the end while preserving the relative order of the non-zero elements, returning the same (now rearranged) array. | Two-pointer scan: `left` is advanced past the leading non-zero prefix until it lands on the first zero (assumes the input is non-empty and contains at least one zero); `right` then walks the rest of the array, and whenever `arr[right] != 0`, `Utils.swap(arr, left, right)` pulls that non-zero into the front and advances `left` — zeros are effectively bubbled rightward one slot at a time. Reuses `Utils.swap`, O(n) time, O(1) extra space, and mutates the input. | `O(n)` | `O(1)` |
-| [UnionOfTwoSortedArrays](src/main/java/io/github/mthanuj/arrays/UnionOfTwoSortedArrays.java) | Merges two **sorted** integer arrays into a single new array containing every distinct element that appears in either input, in ascending order. | Two-pointer merge: walk `i` over `arr1` and `j` over `arr2`; whichever side has the smaller value gets pushed to a `result` list (and that pointer advances); an `addIfNew` helper skips consecutive duplicates by checking `list.getLast() != value`, so it only appends when the list is empty or the last value differs. Once one side is exhausted, drain the remainder of the other side through the same `addIfNew` filter, then materialize the `List<Integer>` back into a fresh `int[]` via `stream().mapToInt(Integer::intValue).toArray()`. Both inputs are assumed pre-sorted, O(n + m) time, O(n + m) extra space for the output, and does not mutate either input. | `O(n + m)` | `O(n + m)` |
-
-### 🔍 Searching
-
-> 📖 Package: [`io.github.mthanuj.searching`](src/main/java/io/github/mthanuj/searching/)
-
-| Name | Description | Pointers | Time | Space |
-| --- | --- | --- | --- | --- |
-| [LinearSearch](src/main/java/io/github/mthanuj/searching/LinearSearch.java) | Walks the array once from left to right, returning the index of the first occurrence of `target`, or `-1` if `target` is not present. | Single `for` loop over `i` in `[0..arr.length - 1]`; if `arr[i] == target` return `i` immediately; if the loop finishes, return `-1` to signal "not found". The earliest-encountered match wins, so duplicates resolve to the leftmost index. Assumes non-null input. O(n) time, O(1) extra space, and does not mutate the input. | `O(n)` | `O(1)` |
+| [maximum_subarray_sum](src/dsa/arrays/maximum_subarray_sum.py) | Finds the contiguous subarray with the largest sum using Kadane's algorithm. | Maintain `max_ending_here` and `max_so_far`; update `max_ending_here = max(num, max_ending_here + num)` at each step; track the global maximum in `max_so_far`. | `O(n)` | `O(1)` |
+| [sort_an_array_of_0_1_2](src/dsa/arrays/sort_an_array_of_0_1_2.py) | Sorts an array containing only 0s, 1s, and 2s in-place using the Dutch National Flag algorithm. | Three-pointer approach: `low`, `mid`, `high`. When `arr[mid] == 0`, swap with `low` and advance both; when `arr[mid] == 1`, advance `mid`; when `arr[mid] == 2`, swap with `high` and decrement `high`. | `O(n)` | `O(1)` |
+| [majority_element_I](src/dsa/arrays/majority_element_I.py) | Finds the element that appears more than ⌊n/2⌋ times using Boyer-Moore majority vote algorithm. | Track a `candidate` and `count`; increment count when the current element matches the candidate, decrement otherwise; when count reaches 0, pick the current element as the new candidate. | `O(n)` | `O(1)` |
+| [stock_buy_and_sell](src/dsa/arrays/stock_buy_and_sell.py) | Finds the maximum profit from buying and selling a stock once (single transaction). | Track `min_price` seen so far and `max_profit` = max(current price - min_price). Single linear scan. | `O(n)` | `O(1)` |
+| [rearrange_array_elements_by_sign_equal_positives_and_negatives](src/dsa/arrays/rearrange_array_elements_by_sign_equal_positives_and_negatives.py) | Rearranges an array with equal numbers of positive and negative integers so that they alternate in sign. | Two-pointer approach: place positives at even indices and negatives at odd indices by iterating through the input and filling a result array. | `O(n)` | `O(n)` |
+| [longest_subarray_with_sum_k](src/dsa/arrays/longest_subarray_with_sum_k.py) | Finds the length of the longest subarray whose sum equals a given target `k`. | Use a prefix sum and hash map; for each prefix sum, check if `prefix_sum - k` exists in the map to find subarrays summing to `k`; update max length accordingly. | `O(n)` | `O(n)` |
 
 ---
 
@@ -242,9 +197,9 @@ The tables below are the **source of truth** for what's implemented. New topics 
 Contributions are welcome! But this is a **learning project**, so please take a moment to read **[`CONTRIBUTING.md`](CONTRIBUTING.md)** before opening an issue or PR. The guide covers:
 
 - 🧠 **The no-AI policy** — write the **code (logic)** of your contribution yourself. AI is fine as a tutor (explaining concepts, reviewing your approach, etc.), and AI help is also welcome for **non-logic tasks** like drafting **documentation** (e.g., the README entries for the algorithm tables) or commit messages. The "no-AI author" rule applies to the implementation itself — never paste AI-generated algorithm code, tests, or business logic into this repo.
-- 📦 **Use existing packages** — add your `.java` files to the packages already in the repo (e.g., `io.github.mthanuj.sorting`). Don't create new topic packages; if you think one is needed, open an issue first.
-- 🛠 **Development setup** (JDK 26, Maven, IDE)
-- 📏 **Coding conventions** (Java style, naming, `solve(...)` API, `Utils` reuse, Javadoc)
+- 📦 **Use existing packages** — add your `.py` files to the packages already in the repo (e.g., `dsa.arrays`). Don't create new topic packages; if you think one is needed, open an issue first.
+- 🛠 **Development setup** (Python 3.14, pytest, ruff, mypy)
+- 📏 **Coding conventions** (Python style, naming, type hints, docstrings)
 - ✅ **Testing guidelines** (typical, edge, and adversarial cases)
 - 💬 **Commit message conventions** (Conventional Commits)
 - 🔁 **Pull request process** (branching, review, merge)
@@ -258,11 +213,11 @@ Quick start:
    git checkout -b feat/your-algorithm-name
    ```
 
-3. **Add your new algorithm** as a `.java` file inside one of the **existing** topic packages (and a matching `<Algorithm>Test` in the parallel test package).
+3. **Add your new algorithm** as a `.py` file inside one of the **existing** topic packages (and a matching `test_<algorithm>.py` in the parallel test directory).
 4. **Run the full test suite** locally:
 
    ```bash
-   mvn clean test
+   pytest
    ```
 
 5. **Open a Pull Request** against `main`.
@@ -306,7 +261,7 @@ SOFTWARE.
 ## 🌟 Acknowledgements
 
 - Inspired by classic algorithm textbooks (CLRS, _Introduction to Algorithms_).
-- Powered by [Maven](https://maven.apache.org/) and [JUnit Jupiter](https://junit.org/junit5/).
+- Powered by [pytest](https://docs.pytest.org/) and [ruff](https://docs.astral.sh/ruff/).
 
 ---
 
