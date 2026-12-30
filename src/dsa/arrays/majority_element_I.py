@@ -11,7 +11,7 @@ def bruteforce(arr: list[int]) -> int:
 
 
 def better(arr: list[int]) -> int:
-    hm = {}
+    hm: dict[int, int] = {}
 
     for i in arr:
         if i in hm:
