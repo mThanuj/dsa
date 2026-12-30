@@ -1,0 +1,20 @@
+src/dsa/arrays/majority_element_I.py
+  h_2d5efb96d9194b 14
+src/dsa/arrays/maximum_subarray_sum.py
+  h_2d5efb96d9194b 2,16,28
+src/dsa/arrays/rearrange_array_elements_by_sign_equal_positives_and_negatives.py
+  h_2d5efb96d9194b 13,28
+src/dsa/arrays/stock_buy_and_sell.py
+  h_2d5efb96d9194b 2,19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "5f708f2b15c5e563fd44879b17ea273f9f9e2cb0",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
