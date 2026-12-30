@@ -10,7 +10,7 @@ def bruteforce(arr: list[int]) -> list[int]:
 
     res = []
 
-    for p, n in zip(pos, neg):
+    for p, n in zip(pos, neg, strict=True):
         res.append(p)
         res.append(n)
 
@@ -25,7 +25,7 @@ def optimal(arr: list[int]) -> list[int]:
     pos = 0
     neg = 1
 
-    res = [None] * len(arr)
+    res = [0] * len(arr)
 
     for i in arr:
         if i < 0:

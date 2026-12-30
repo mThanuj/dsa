@@ -1,5 +1,5 @@
 def bruteforce(arr: list[int]) -> int:
-    m = float("-inf")
+    m = arr[1] - arr[0]
 
     for i in range(len(arr)):
         for j in range(i + 1, len(arr)):
@@ -16,7 +16,7 @@ def better(arr: list[int]) -> int:
 
 def optimal(arr: list[int]) -> int:
     curr_min = arr[0]
-    m = float("-inf")
+    m = arr[1] - arr[0]
 
     for i in arr[1:]:
         diff = i - curr_min
